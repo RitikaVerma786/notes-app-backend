@@ -3,11 +3,22 @@ import Navbar from "../navbar/Navbar";
 import Logo from "../../assets/Logo2.png";
 import styles from "./Sidebar.module.css";
 
-const Sidebar = ()=>{
+interface SidebarProps {
+  onClose?: () => void;
+}
+
+const Sidebar = ({ onClose }: SidebarProps) => {
     return(
         <div className={styles.sidebarContainer}>
-            <div className={styles.logo}>
-                <img src={Logo} alt="Logo" />
+            <div className={styles.logoSection}>
+                <div className={styles.logo}>
+                    <img src={Logo} alt="Logo" />
+                </div>
+                {onClose && (
+                    <button className={styles.closeBtn} onClick={onClose}>
+                        ✕
+                    </button>
+                )}
             </div>
 
             <div className="navbar">

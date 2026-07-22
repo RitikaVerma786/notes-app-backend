@@ -1,22 +1,21 @@
 import React, { useRef, useState } from "react";
-import { Navigate, NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
-import { EMAIL_REGEX,PASSWORD_REGEX } from "../../constants/Constants";
 import openEyeImg from "../../assets/eye.png";
 import closeEyeImg from "../../assets/closed-eyes.png";
 import { signupApi } from "../../apis/authApi";
-import { useAuth } from "../../contexts/AuthContext";
 import styles from "./Signup.module.css";
 
 const Signup = () => {
 
   const navigate = useNavigate();
   const [user, setUser] = useState({
-    firstName:"",
-    lastName:"",
+    firstName: "",
+    lastName: "",
     email: "",
     password: "",
+    confirmPassword: "",
   });
   const [showPass, setshowPass] = useState(false);
   const [showConfirmPass, setshowConfirmPass] = useState(false);
@@ -34,31 +33,41 @@ const Signup = () => {
     setUser((prev) => {
       return { ...prev, [e.target.name]: e.target.value };
     });
-
   };
 
   const postUser = async () => {
     try {
-      const res = await signupApi(user);
+      const { confirmPassword, ...signupData } = user;
+      const res = await signupApi(signupData);
       if (res.status === 200) {
-
-        toast.success("Signup Succesfull..");
+        toast.success("Signup Successful!");
         navigate("/login");
       }
     } catch (err: any) {
-      toast.error(err.response.data.message);
-      console.log(err.response.data);
+      toast.error(err.response?.data?.message || "Signup failed");
+      console.log(err.response?.data);
     }
   };
 
-  const onsubmitHandler = (e: React.SubmitEvent) => {
+  const onsubmitHandler = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("signing up..");
-    console.log(user)
-    if (user.email !== "" && user.password !== "") {
-      console.log("inside..");
-      postUser();
+
+    if (!user.firstName.trim() || !user.lastName.trim() || !user.email.trim() || !user.password) {
+      toast.error("All fields are required");
+      return;
     }
+
+    if (user.password !== user.confirmPassword) {
+      toast.error("Passwords do not match");
+      return;
+    }
+
+    if (user.password.length < 6) {
+      toast.error("Password must be at least 6 characters");
+      return;
+    }
+
+    postUser();
   };
 
   return (
@@ -67,7 +76,7 @@ const Signup = () => {
         <h1>Create a new account</h1>
         <div className={styles.inputContainer}>
 
-           <div className={styles.inputField}>
+          <div className={styles.inputField}>
             <input
               type="text"
               placeholder="First Name..."
@@ -76,7 +85,7 @@ const Signup = () => {
               value={user.firstName}
             />
           </div>
-           <div className={styles.inputField}>
+          <div className={styles.inputField}>
             <input
               type="text"
               placeholder="Last Name..."
@@ -125,7 +134,13 @@ const Signup = () => {
           </div>
 
           <div className={styles.inputField}>
-            <input type={showConfirmPass ? 'text': 'password'} placeholder="Confirm Password" />
+            <input
+              type={showConfirmPass ? 'text' : 'password'}
+              placeholder="Confirm Password..."
+              name="confirmPassword"
+              onChange={onchangeHandler}
+              value={user.confirmPassword}
+            />
             {showConfirmPass ? (
               <img
                 src={openEyeImg}
@@ -146,13 +161,13 @@ const Signup = () => {
           </div>
 
           <button type="submit">Sign Up</button>
-           <p style={{textAlign:"center"}}>
-            Already have an account ? <NavLink to="/login" style={{textDecoration:"none"}}>Login</NavLink>
-           </p>
+          <p style={{ textAlign: "center" }}>
+            Already have an account ? <NavLink to="/login" style={{ textDecoration: "none" }}>Login</NavLink>
+          </p>
         </div>
       </form>
     </div>
   );
 };
-
 export default Signup;
+

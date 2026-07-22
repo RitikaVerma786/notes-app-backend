@@ -1,4 +1,3 @@
-import { data } from "react-router-dom";
 import api from "./api";
 
 const userInfoReq = ()=>{
@@ -20,4 +19,22 @@ const postUserProfileReq = (formData:FormData)=>{
   })
 } 
 
-export { userInfoReq, postUserProfileReq};
+const updateUserInfoReq = (data: { firstName: string; lastName: string; email: string }) => {
+  const token = localStorage.getItem('token');
+  return api.put('/user/update', data, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+};
+
+const changePasswordReq = (data: any) => {
+  const token = localStorage.getItem('token');
+  return api.put('/user/change-password', data, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+};
+
+export { userInfoReq, postUserProfileReq, updateUserInfoReq, changePasswordReq };

@@ -9,19 +9,47 @@
     color: white;
     box-shadow: 1px 1px 2px #3d3b55;
 }
-.logo{
-    /* margin-top: 1rem; */
-    padding: 0.3rem;
+.logoSection {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #534e97;
+    box-shadow: 1px 1px 2px #3d3b55;
+    padding: 0.5rem 0.8rem;
+    box-sizing: border-box;
+}
+
+.logo {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #534e97;
-    box-shadow: 1px 1px 2px #3d3b55;
-
 }
-.logo img{
+
+.logo img {
     height: 35px;
     width: auto;
+}
+
+.closeBtn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+    display: none;
+    padding: 0.2rem;
+    transition: transform 0.2s ease;
+}
+
+.closeBtn:hover {
+    transform: scale(1.1);
+}
+
+@media (max-width: 767px) {
+    .closeBtn {
+        display: block;
+    }
 }
 
 .footer{

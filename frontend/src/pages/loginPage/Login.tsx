@@ -71,26 +71,6 @@ const Login = () => {
       <form className={styles.form} onSubmit={onsubmitHandler}>
         <h1>Log In</h1>
         <div className={styles.inputContainer}>
-          {/* <input
-            type="email"
-            placeholder="Email..."
-            name="email"
-            onChange={onchangeHandler}
-            value={user.email}
-          />
-          <input
-            type="text"
-            placeholder="Password..."
-            name="password"
-            onChange={onchangeHandler}
-            value={user.password}
-          /> */}
-
-
-
-
-
-
             <div className={styles.inputField}>
             <input
               type="email"

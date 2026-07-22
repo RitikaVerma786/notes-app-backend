@@ -1,73 +1,134 @@
-.formContainer{
-    /* display: flex;
-    flex-direction: column;
-    justify-content: center; */
-     /* height: 400px;  */
-    
-    background-color: #7B76CA;
+.formContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    background: transparent;
+}
 
+.form {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 3rem 2.5rem;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12), 
+                0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
 }
-h1{
-    text-align: center;
+
+.form:hover {
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18), 
+                0 1px 3px rgba(0, 0, 0, 0.05);
+    transform: translateY(-4px);
+}
+
+.form h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #0f0c24;
     margin-top: 0;
+    margin-bottom: 2rem;
+    text-align: center;
+    letter-spacing: -0.5px;
 }
-.form{
-/* border: 2px solid #594894; */
-/* width: 50%; */
-background-color: white;
-    padding: 1rem 2rem 1rem 2rem;
-    border-radius: 8px;
-    transition: linear 0.3s;
-     box-shadow: 2px 2px 4px 1px  #646097;
-     /* height: 100%;
-     max-height: max-content; */
-     /* width: 100%;
-     max-width: max-content; */
-}
-.form:hover{
-    box-shadow: 1px 1px 8px  #454272;
-    transform: translateY(-2px);
-}
-.inputContainer{
+
+.inputContainer {
     display: flex;
     flex-direction: column;
-    gap: 13px;
-    width: 500px;
-    /* width: 100%; */
-    
-}
-
-.inputContainer input{
-    /* all:unset; */
-    border: white;
+    gap: 16px;
     width: 100%;
 }
-.inputContainer button{
-    all: unset;
-    padding: 0.5rem;
-    /* margin-top: 1rem; */
-    background-color: rgb(39, 24, 80);
-    text-align: center;
-    border-radius: 4px;
-    color: white;
-    font-size: 1.2rem;
-    font-weight: bold;
-    transition: linear 0.25s;
-}
-.inputContainer button:hover{
-    transform: translateY(-1px);
-}
 
-
-.inputField{
+.inputField {
     display: flex;
-     box-shadow: 1px 1px 3px 2px rgb(221, 219, 219);
-      border-radius: 8px;
-      align-items: center;
-      padding-right: 10px;
-      transition: linear 0.25s;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    align-items: center;                      
+    padding-right: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+    box-sizing: border-box;
 }
-.inputField:hover{
-    transform: scale(1.01,1.01)
-} 
 
+.inputField:hover {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+}
+
+.inputField:focus-within {
+    border-color: #6366f1;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+.inputField input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    color: #1e293b;
+    font-family: inherit;
+    width: 100%;
+}
+
+.inputField img {
+    cursor: pointer;
+    opacity: 0.55;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.inputField img:hover {
+    opacity: 0.95;
+    transform: scale(1.08);
+}
+
+.inputContainer button {
+    all: unset;
+    cursor: pointer;
+    padding: 12px;
+    background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
+    text-align: center;
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.25);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
+}
+
+.inputContainer button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    background: linear-gradient(135deg, #4f46e5 0%, #6d28d9 100%);
+}
+
+.inputContainer button:active {
+    transform: translateY(0);
+}
+
+.inputContainer p {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.inputContainer p a {
+    color: #6366f1;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.inputContainer p a:hover {
+    color: #4f46e5;
+    text-decoration: underline !important;
+}

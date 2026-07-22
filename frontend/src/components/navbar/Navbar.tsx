@@ -13,7 +13,7 @@ const Navbar = () => {
               color: isActive ? "#312A50" : "white",
             })}
           >
-            Home
+            Dashboard
           </NavLink>
         </li>
         <li>
@@ -25,7 +25,16 @@ const Navbar = () => {
           >
             Notes
           </NavLink>
-
+        </li>
+        <li>
+          <NavLink
+            to="/settings"
+            style={({ isActive }) => ({
+              color: isActive ? "#312A50" : "white",
+            })}
+          >
+            Settings
+          </NavLink>
         </li>
       </ul>
     </div>

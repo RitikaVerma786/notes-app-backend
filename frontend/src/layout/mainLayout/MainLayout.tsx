@@ -1,5 +1,5 @@
 import { Outlet } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import { useNotesContext } from "../../contexts/NotesContext";
 import { userInfoReq } from "../../apis/userApi.ts"
@@ -40,12 +40,18 @@ const MainLayout = () => {
   }
 
 
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
   return (
     <>
       <div className={styles.outerContainer}>
-        <div>
-          <Sidebar />
+        <div className={`${styles.sidebarWrapper} ${isSidebarOpen ? styles.showSidebar : ""}`}>
+          <Sidebar onClose={() => setIsSidebarOpen(false)} />
         </div>
+
+        {isSidebarOpen && (
+          <div className={styles.backdrop} onClick={() => setIsSidebarOpen(false)} />
+        )}
 
         { modalType && <Modal>
             { renderModalLayout() }
@@ -53,11 +59,17 @@ const MainLayout = () => {
   
 
         <div className={styles.mainSection}>
-         <div className={styles.header}>
-        <Header/>
-        
-        </div>
-          <Outlet />
+          <div className={styles.headerWrapper}>
+            <button className={styles.hamburgerBtn} onClick={() => setIsSidebarOpen(true)}>
+              ☰
+            </button>
+            <div style={{ flex: 1 }}>
+              <Header />
+            </div>
+          </div>
+          <div className={styles.outletContainer}>
+            <Outlet />
+          </div>
         </div>
       </div>
     </>

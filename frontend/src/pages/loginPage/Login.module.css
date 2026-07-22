@@ -1,53 +1,134 @@
-.formContainer{
+.formContainer {
     display: flex;
     justify-content: center;
-    height: 100vh;
-    /* height: 50vh; */
     align-items: center;
-    background-color: #7B76CA;
+    width: 100%;
+    background: transparent;
 }
-.form{
-    background-color: white;
-    padding: 3rem 2rem 3rem 2rem;
-    border-radius: 8px;
-    transition: linear 0.3s;
+
+.form {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 3rem 2.5rem;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12), 
+                0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
 }
-.form:hover{
-    box-shadow: 1px 1px 8px  #454272;
-    transform: translateY(-2px);
+
+.form:hover {
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18), 
+                0 1px 3px rgba(0, 0, 0, 0.05);
+    transform: translateY(-4px);
 }
-.inputContainer{
+
+.form h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #0f0c24;
+    margin-top: 0;
+    margin-bottom: 2rem;
+    text-align: center;
+    letter-spacing: -0.5px;
+}
+
+.inputContainer {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    
+    gap: 16px;
+    width: 100%;
 }
-.inputContainer input{
-    width: 30vw;
+
+.inputField {
+    display: flex;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    align-items: center;                      
+    padding-right: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+    box-sizing: border-box;
 }
-.inputContainer button{
+
+.inputField:hover {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+}
+
+.inputField:focus-within {
+    border-color: #6366f1;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+.inputField input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    color: #1e293b;
+    font-family: inherit;
+    width: 100%;
+}
+
+.inputField img {
+    cursor: pointer;
+    opacity: 0.55;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.inputField img:hover {
+    opacity: 0.95;
+    transform: scale(1.08);
+}
+
+.inputContainer button {
     all: unset;
-    padding: 0.5rem;
-    background-color: rgb(39, 24, 80);
+    cursor: pointer;
+    padding: 12px;
+    background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
     text-align: center;
-    border-radius: 4px;
+    border-radius: 12px;
     color: white;
     font-size: 1rem;
-    font-weight: bold;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.25);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
 }
 
-.inputField{
-    display: flex;
-     box-shadow: 1px 1px 3px 2px rgb(221, 219, 219);
-     border-radius: 8px;
-     align-items: center;                      
-     padding-right: 10px;
-     transition: linear 0.25s;
+.inputContainer button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    background: linear-gradient(135deg, #4f46e5 0%, #6d28d9 100%);
+}
 
+.inputContainer button:active {
+    transform: translateY(0);
 }
-.inputField:hover{
-    transform: scale(1.01,1.01)
+
+.inputContainer p {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-top: 8px;
+    text-align: center;
 }
-.inputField input:focus{
-    border: white;
+
+.inputContainer p a {
+    color: #6366f1;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.inputContainer p a:hover {
+    color: #4f46e5;
+    text-decoration: underline !important;
 }

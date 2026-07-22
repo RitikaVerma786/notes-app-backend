@@ -30,11 +30,10 @@ const signup = async (req, res) => {
      message:"User signup successfully"})
   }
   catch(err){
-
+    console.error("Signup error:", err);
     res.status(500).json({
-      message:err
-    })
-    console.log(err)
+      message: err.message || "An error occurred during signup."
+    });
   }
   //let users = [];   //to parse ans store json data from users.json file
 
@@ -100,10 +99,10 @@ const login = async (req, res) => {
     })
 
   }catch(err){
+    console.error("Login error:", err);
     return res.status(500).json({
-      message:err
-    })
- 
+      message: err.message || "An error occurred during login."
+    });
   }
 }
 

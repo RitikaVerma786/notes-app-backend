@@ -9,19 +9,20 @@ import { ProtectedRoutes } from "./protectedRoutes";
 import PublicRoutes from "./publicRoutes";
 import Profile from "../pages/profile/Profile";
 import { lazy } from "react";
-// import Home from "../pages/home/Home";
-const Home = lazy(()=> import('../pages/home/Home'))
+// import Dashboard from "../pages/dashboard/Dashboard";
+const Dashboard = lazy(() => import('../pages/dashboard/Dashboard'))
+const Settings = lazy(() => import("../pages/settings/Settings"));
 
 const Routes = createBrowserRouter([
   {
-    element: <PublicRoutes/>,
+    element: <PublicRoutes />,
     children: [
       {
         path: "/",
-        element: <AuthLayout/>,
+        element: <AuthLayout />,
         children: [
-          { index: true, element: <Signup/> },
-          { path: "login", element: <Login/> },
+          { index: true, element: <Signup /> },
+          { path: "login", element: <Login /> },
         ],
       },
     ],
@@ -36,28 +37,38 @@ const Routes = createBrowserRouter([
         children: [
           {
             index: true,
-            element: <Home />,
+            element: <Dashboard />,
           },
         ],
       },
-       {
+      {
         path: "/notes",
         element: <MainLayout />,
         children: [
           {
-      index:true,
-      element: <NotesPage />,
-    }
+            index: true,
+            element: <NotesPage />,
+          }
         ],
       },
-       {
+      {
         path: "/profile",
         element: <MainLayout />,
         children: [
           {
-      index:true,
-      element: <Profile />,
-    }
+            index: true,
+            element: <Profile />,
+          }
+        ],
+      },
+      {
+        path: "/settings",
+        element: <MainLayout />,
+        children: [
+          {
+            index: true,
+            element: <Settings />,
+          }
         ],
       },
     ],
